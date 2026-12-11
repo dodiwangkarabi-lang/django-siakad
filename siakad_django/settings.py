@@ -205,3 +205,5 @@ SIMPLE_JWT = {
 
     "AUTH_HEADER_TYPES": ("Bearer",),
 }
+
+SESSION_COOKIE_SECURE = not DEBUG

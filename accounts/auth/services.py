@@ -1,6 +1,7 @@
 from accounts import models
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
+from django.conf import settings
 
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework.response import Response
@@ -35,16 +36,17 @@ class AuthService:
             key="access_token",
             value=access_token,
             httponly=True, 
-            secure=False,  # true untuk https (productions)
+            secure=settings.SESSION_COOKIE_SECURE,  # true untuk https (productions)
             samesite="Lax",
-            max_age=120 * 60
+            # max_age=120 * 60
+            max_age=12 * 60 * 60, # 12 jam
         )
         
         response.set_cookie(
             key="refresh_token",
             value=refresh_token,
             httponly=True, 
-            secure=False,  # true untuk https (productions)
+            secure=settings.SESSION_COOKIE_SECURE,  # true untuk https (productions)
             samesite="Lax",
             max_age=60 * 60 * 24 * 7 * 2, # 2 minggu
         )
