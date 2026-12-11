@@ -27,7 +27,8 @@ SECRET_KEY = "django-insecure-t=)3c6^6$racj^os+a)u)et2t$2xe2ho@z_s)=fd*)1lq3d424
 # DEBUG = True
 DEBUG = False
 
-ALLOWED_HOSTS = ["*"]
+# ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = ["pasarwajododi.pythonanywhere.com"]
 
 CORS_ALLOW_ALL_ORIGINS = False
 
@@ -193,7 +194,7 @@ SPECTACULAR_SETTINGS = {
 
 
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=720),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
     "ROTATE_REFRESH_TOKENS": False,
     "BLACKLIST_AFTER_ROTATION": False,
