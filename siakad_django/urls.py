@@ -72,6 +72,7 @@ urlpatterns = [
     path("api/kelas/", include("academic.api.kelas.urls", namespace="kelas_api")),
     
     path("api/perkuliahan/", include("perkuliahan.api.urls", namespace="perkuliahan_api")),
+    path("perkuliahan/", include("perkuliahan.urls", namespace="perkuliahan")),
 ]
 
 # media

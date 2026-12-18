@@ -39,7 +39,7 @@ CORS_ALLOW_ALL_ORIGINS = False
 # ]
 
 # CORS_ALLOWED_ORIGINS = [
-#     "http://10.164.131.80:5173",
+#     "http://10.125.137.80:5173",
 # ]
 
 CORS_ALLOWED_ORIGINS = [

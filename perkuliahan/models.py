@@ -23,7 +23,7 @@ class Pertemuan(models.Model):
         ]
     
     def __str__(self):
-        return f"{self.pertemuan_ke} - {self.kelas}"
+        return f"<id: {self.id}> {self.pertemuan_ke} - {self.kelas}"
     
 class StatusKehadiran(models.TextChoices):
     HADIR = "hadir"
@@ -97,3 +97,11 @@ class Nilai(models.Model):
     
     def __str__(self):
         return f"id: {self.id} - tugas: {self.kumpul_tugas.id} - {self.nilai}"
+    
+class PenilaianTambahan(models.Model):
+    mahasiswa = models.ForeignKey(Mahasiswa, on_delete=models.CASCADE, null=True, blank=True)
+    pertemuan = models.ForeignKey(Pertemuan, on_delete=models.CASCADE, null=True, blank=True)
+    point = models.IntegerField(null=True, blank=True, default=0, validators=[MinValueValidator(0), MaxValueValidator(100)])
+    keterangan = models.CharField(max_length=100, null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True, null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True, blank=True, null=True)
