@@ -32,7 +32,7 @@ class TugasService:
             tugas=tugas,
             
             defaults={
-                "url": data.keterangan,
+                "url": data.url,
                 "keterangan": data.keterangan
             }
             

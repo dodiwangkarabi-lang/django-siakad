@@ -338,3 +338,39 @@ class PenawaranKRS(models.Model):
 
     def __str__(self):
         return f"{self.id} - {self.periode_krs} - {self.kelas}"
+    
+class SkemaPenilaian(models.Model):
+    nama = models.CharField(max_length=100)
+
+    is_active = models.BooleanField(default=False)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.nama
+    
+    
+class Grade(models.Model):
+    skema_penilaian = models.ForeignKey(
+        SkemaPenilaian,
+        on_delete=models.PROTECT,
+        related_name='grades'
+    )
+
+    huruf = models.CharField(max_length=5)
+    nilai_min = models.DecimalField(max_digits=5, decimal_places=2)
+    nilai_max = models.DecimalField(max_digits=5, decimal_places=2)
+    bobot = models.DecimalField(max_digits=3, decimal_places=2)
+    
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['skema_penilaian', 'huruf'],
+                name='unique_grade_per_skema'
+            ),
+            models.CheckConstraint(
+                condition=models.Q(nilai_min__lte=models.F('nilai_max')),
+                name='grade_nilai_min_lte_max'
+            )
+        ]

@@ -2,6 +2,12 @@ from rest_framework import serializers
 # from academic.models import DetailKRS, Mahasiswa, KRS
 from perkuliahan.models import PenilaianTambahan, Mahasiswa
 
+class NilaiAkhirMahasiswaSerializer(serializers.Serializer):
+    id=serializers.IntegerField()
+    nama=serializers.CharField()
+    nim=serializers.CharField()
+    nilai_akhir=serializers.FloatField()
+
 # class MahasiswaSerializer(serializers.ModelSerializer):
 #     class Meta:
 #         model = Mahasiswa

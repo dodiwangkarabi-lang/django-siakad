@@ -3,8 +3,12 @@ from .models import (
     KRS, DetailKRS, Kelas, MataKuliah, Prodi, Fakultas,
     Nilai, NilaiKomponen, KomponenNilai,
     Kurikulum, KurikulumMataKuliah,
-    PeriodeKRS, PenawaranKRS
+    PeriodeKRS, PenawaranKRS,
+    SkemaPenilaian, Grade
 )
+
+admin.site.register(Grade)
+admin.site.register(SkemaPenilaian)
 
 admin.site.register(KRS)
 admin.site.register(DetailKRS)

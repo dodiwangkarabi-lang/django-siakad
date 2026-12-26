@@ -12,13 +12,36 @@ from accounts.auth.permission import (
     IsDosen, IsMahasiswa, IsTU
 )
 
+class NilaiAkhirSayaAPIView(APIView):
+    permission_classes = [IsAuthenticated, IsMahasiswa]
+    
+    def get(self, request, kelas_id: int):
+        user = request.user
+        svc = services.NilaiAkhirService()
+        hasil = svc.get_nilai_akhir_by_user(user=user, kelas_id=kelas_id)
+        if hasil.is_success:
+            ser = serializers.NilaiAkhirMahasiswaSerializer(instance=hasil.data, many=False)
+            return Response(ser.data, status=status.HTTP_200_OK)
+        return Response(hasil.errors, status=status.HTTP_400_BAD_REQUEST)
+
+class NilaiAkhirAPIView(APIView):
+    permission_classes = [IsAuthenticated, IsDosen]
+    
+    def get(self, request, kelas_id: int):
+        svc = services.NilaiAkhirService()
+        hasil = svc.get_nilai_akhir(kelas_id=kelas_id)
+        if hasil.is_success:
+            ser = serializers.NilaiAkhirMahasiswaSerializer(instance=hasil.data, many=True)
+            return Response(ser.data, status=status.HTTP_200_OK)
+        return Response(hasil.errors, status=status.HTTP_400_BAD_REQUEST)
+
 class TotalPointTambahanAPIView(APIView):
     permission_classes = [IsAuthenticated, IsMahasiswa]
     
     def get(self, request, kelas_id:int):
         user = request.user
         mahasiswa = user.mahasiswa
-        print(mahasiswa)
+        # print(mahasiswa)
         svc = services.PenilaianTambahanService()
         hasil = svc.total_nilai_tambahan(mahasiswa_id=mahasiswa.id, kelas_id=kelas_id)
         if hasil.is_success:
