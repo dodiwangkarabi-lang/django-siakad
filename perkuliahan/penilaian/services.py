@@ -79,7 +79,11 @@ class NilaiAkhirService:
                 )
             )
             .annotate(
-                nilai_akhir=((F("total_skor_berbobot") + F("nilai_tambahan")) / Value(total_bobot_kelas, output_field=FloatField()) * Value(100, output_field=FloatField()))
+                na=((F("total_skor_berbobot") + F("nilai_tambahan")) / Value(total_bobot_kelas, output_field=FloatField()) * Value(100, output_field=FloatField())),
+                nilai_akhir=Least(
+                    Greatest(F("na"), Value(0, output_field=FloatField())),
+                    Value(100, output_field=FloatField())
+                )
             )
             .first()
         )
