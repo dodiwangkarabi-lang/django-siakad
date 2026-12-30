@@ -12,6 +12,15 @@ from shared.dto import Result
 
 from . import dto
 
+class KumpulTugasService:
+    def hapus_tugas_yang_dikumpul(self, *, kumpul_tugas_id: int) -> Result:
+        kumpul_tugas = KumpulTugas.objects.filter(id=kumpul_tugas_id).first()
+        if not kumpul_tugas:
+            return Result(is_success=False, errors={"kumpul_tugas": ["data tidak ditemukan"]})
+        
+        kumpul_tugas.delete()
+        return Result(is_success=True, messages="berhasil dihapus")
+
 class TugasService:
     def detail_tugas(self, *, tugas_id: int) -> Result:
         tugas = Tugas.objects.filter(id=tugas_id).first()

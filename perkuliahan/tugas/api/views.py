@@ -12,6 +12,16 @@ from accounts.auth.permission import (
     IsDosen, IsMahasiswa, IsTU
 )
 
+class HapusTugasyangDikumpulApiView(APIView):
+    permission_classes = [IsAuthenticated, IsDosen]
+    
+    def post(self, request, kumpul_tugas_id:int):
+        svc = services.KumpulTugasService()
+        hasil = svc.hapus_tugas_yang_dikumpul(kumpul_tugas_id=kumpul_tugas_id)
+        if hasil.is_success:
+            return Response(status=status.HTTP_200_OK)
+        return Response(data=hasil.errors, status=status.HTTP_400_BAD_REQUEST)
+
 class TugasDetailAPIView(APIView):
     permission_classes = [IsAuthenticated, IsDosen]
     
